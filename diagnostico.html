@@ -672,7 +672,33 @@
             const budget = document.querySelector('input[name="ads_budget"]:checked')?.value || 'Não informado';
             const urgencyVal = urgency.value;
 
-            // Generate WhatsApp message
+            // 1. Send automatic email notification in background to inforprodutornato@gmail.com
+            try {
+                fetch('https://formsubmit.co/ajax/inforprodutornato@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `🎯 Novo Lead - Diagnóstico de Tráfego: ${name} (${phone})`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        'Nome Completo': name,
+                        'WhatsApp': phone,
+                        'E-mail': email,
+                        'Instagram': insta,
+                        'Faturamento Médio Mensal': revenue,
+                        'Orçamento Diário de Anúncios': budget,
+                        'Momento Desejado de Início': urgencyVal,
+                        'Data do Envio': new Date().toLocaleString('pt-BR')
+                    })
+                }).catch(err => console.error('Erro no envio em background:', err));
+            } catch (e) {
+                console.error('Falha na requisição:', e);
+            }
+
+            // 2. Generate WhatsApp formatted message
             const message = `*NOVO DIAGNÓSTICO DE TRÁFEGO*\n\n` +
                 `👤 *Nome:* ${name}\n` +
                 `📱 *WhatsApp:* ${phone}\n` +
