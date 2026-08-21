@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tera Marketing — Site Oficial em Desenvolvimento</title>
+    
+    <meta name="description" content="O novo site oficial da Tera Marketing está sendo construído. Em breve uma nova experiência digital.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .soon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-moss-light);
+            color: var(--green-moss);
+            border: 1px solid var(--green-moss-border);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pulse-circle {
+            width: 7px;
+            height: 7px;
+            background-color: var(--green-moss);
+            border-radius: 50%;
+            animation: pulseGlow 1.8s infinite ease-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        .back-link:hover {
+            color: var(--green-moss);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BACKGROUND GEOMETRIC ARROWS -->
+    <div class="bg-graphics" aria-hidden="true" style="opacity: 1; animation: none;">
+        <svg class="bg-shape shape-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 160L160 40M160 40H70M160 40V130" stroke="var(--green-moss)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="bg-shape shape-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 160L160 40M160 40H70M160 40V130" stroke="var(--green-moss)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <main class="page-container" style="opacity: 1; transform: none; animation: none;">
+        <!-- Header -->
+        <header class="profile-header" style="opacity: 1; transform: none; animation: none;">
+            <div class="soon-badge">
+                <span class="pulse-circle"></span> Em Desenvolvimento
+            </div>
+            
+            <h1 class="brand-name" style="font-size: 2.1rem; margin-top: 0.5rem;">Tera Marketing</h1>
+            <p class="brand-role">Estratégia &bull; Tráfego Pago &bull; Escala</p>
+        </header>
+
+        <!-- Message Box -->
+        <section class="teaser-section" style="opacity: 1; transform: none; animation: none;">
+            <h2 class="teaser-huge-title">
+                <span class="highlight-huge">Estamos</span>
+                <em>construindo algo incrível.</em>
+            </h2>
+            
+            <p class="teaser-desc">
+                O novo site oficial da Tera Marketing está sendo desenvolvido para entregar uma experiência ainda mais completa sobre nossos cases, serviços e resultados.
+            </p>
+
+            <a href="https://wa.me/5588920011219?text=Ol%C3%A1%20Ewerton!%20Vim%20pela%20p%C3%A1gina%20da%20Tera%20Marketing%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+               class="btn-teaser" target="_blank" rel="noopener noreferrer">
+                <span>Falar no WhatsApp Agora</span>
+                <i class="ri-whatsapp-line"></i>
+            </a>
+
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">
+                    <i class="ri-arrow-left-line"></i> Voltar aos links de contato
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" style="opacity: 1; transform: none; animation: none;">
+            <p>&copy; 2026 Tera Marketing &bull; Todos os direitos reservados</p>
+        </footer>
+    </main>
+</body>
+
+</html>
