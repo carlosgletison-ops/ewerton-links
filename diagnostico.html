@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Tráfego Pago & Escala — Ewerton Dantas</title>
+    
+    <meta name="description" content="Agende sua reunião de diagnóstico estratégico gratuito com Ewerton Dantas. Análise completa para escalar o faturamento da sua empresa.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-white: #FFFFFF;
+            --bg-surface: #F8FAFC;
+            --border-subtle: #E2E8F0;
+            --green-moss: #1E4620;
+            --green-moss-hover: #153517;
+            --green-moss-light: #EEF6F0;
+            --green-moss-border: rgba(30, 70, 32, 0.22);
+            --text-pure-black: #09090B;
+            --text-slate: #475569;
+            --text-muted: #71717A;
+            --radius-xl: 18px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-pure-black);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Top Progress Bar */
+        .tf-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #E2E8F0;
+            z-index: 999;
+        }
+
+        .tf-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--green-moss);
+            transition: width 0.35s var(--ease-out);
+        }
+
+        /* Background Arrows */
+        .bg-graphics {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-shape {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            opacity: 0.95;
+            transition: transform 0.6s ease;
+        }
+
+        .shape-top-right {
+            top: -65px;
+            right: -75px;
+            transform: rotate(5deg);
+        }
+
+        .shape-bottom-left {
+            bottom: -80px;
+            left: -85px;
+            transform: rotate(-15deg);
+        }
+
+        @media (max-width: 768px) {
+            .bg-shape {
+                width: 160px;
+                height: 160px;
+            }
+            .shape-top-right {
+                top: -50px;
+                right: -60px;
+            }
+            .shape-bottom-left {
+                bottom: -65px;
+                left: -65px;
+            }
+        }
+
+        /* Shell Form Container */
+        .tf-shell {
+            width: 100%;
+            max-width: 580px;
+            position: relative;
+            z-index: 10;
+            padding: 20px 0;
+        }
+
+        /* Steps */
+        .tf-step {
+            display: none;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.35s var(--ease-out);
+        }
+
+        .tf-step.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Step Meta & Counter */
+        .step-count {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--green-moss);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tf-question {
+            font-size: clamp(1.45rem, 5vw, 1.95rem);
+            font-weight: 800;
+            color: var(--text-pure-black);
+            line-height: 1.25;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .tf-subtext {
+            font-size: 0.95rem;
+            color: var(--text-slate);
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        /* Input Controls */
+        .tf-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1.15rem;
+            font-family: inherit;
+            color: var(--text-pure-black);
+            background: var(--bg-surface);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            outline: none;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .tf-input:focus {
+            border-color: var(--green-moss);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px var(--green-moss-light);
+        }
+
+        /* Options list for Radio */
+        .tf-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tf-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-pure-black);
+            transition: all 0.2s ease;
+        }
+
+        .tf-option:hover {
+            border-color: var(--green-moss);
+            background: #FFFFFF;
+            transform: translateX(3px);
+        }
+
+        .tf-option.selected {
+            border-color: var(--green-moss);
+            background: var(--green-moss-light);
+            color: var(--green-moss);
+        }
+
+        .tf-option input {
+            accent-color: var(--green-moss);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Navigation Buttons */
+        .tf-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-next {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 24px;
+            background: #09090B;
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .btn-next:hover {
+            background: var(--green-moss);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -4px rgba(30, 70, 32, 0.35);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 18px;
+            background: var(--bg-surface);
+            color: var(--text-slate);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: #E2E8F0;
+            color: var(--text-pure-black);
+        }
+
+        .key-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Welcome & Thank you styling */
+        .welcome-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), 0 0 0 1.5px var(--border-subtle);
+            margin-bottom: 1.25rem;
+        }
+
+        .welcome-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+        }
+
+        .tf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-moss-light);
+            color: var(--green-moss);
+            border: 1px solid var(--green-moss-border);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--green-moss-light);
+            color: var(--green-moss);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .error-msg {
+            color: #DC2626;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Progress Bar -->
+    <div class="tf-progress" aria-hidden="true">
+        <div id="progress-bar" class="tf-progress-bar"></div>
+    </div>
+
+    <!-- Background Arrows -->
+    <div class="bg-graphics" aria-hidden="true">
+        <svg class="bg-shape shape-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M160 40L40 160M40 160H130M40 160V70" stroke="var(--green-moss)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="bg-shape shape-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 160L160 40M160 40H70M160 40V130" stroke="var(--green-moss)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <main class="tf-shell">
+        <form id="diagnostic-form" onsubmit="return false;">
+            
+            <!-- STEP 0: WELCOME -->
+            <section class="tf-step active" data-step="0">
+                <div class="welcome-avatar">
+                    <img src="ewerton.jpg" alt="Ewerton Dantas">
+                </div>
+                <div class="tf-badge">
+                    <i class="ri-flashlight-line"></i> Diagnóstico Estratégico Gratuito
+                </div>
+                <h1 class="tf-question">Diagnóstico de Tráfego Pago & Escala de Vendas</h1>
+                <p class="tf-subtext">
+                    Este formulário rápido tem como objetivo entender o momento da sua empresa e se ela está pronta para receber nossa assessoria de tráfego pago de alta performance. Caso seu negócio seja aprovado, você terá a oportunidade de agendar uma reunião estratégica comigo.
+                </p>
+                <div class="tf-nav">
+                    <button type="button" class="btn-next" onclick="nextStep()">
+                        <span>Começar Diagnóstico</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+                <p class="key-hint">Leva menos de 1 minuto &bull; Pressione Enter ↵</p>
+            </section>
+
+            <!-- STEP 1: NAME -->
+            <section class="tf-step" data-step="1">
+                <span class="step-count">Passo 1 de 6 &bull; Identificação</span>
+                <h2 class="tf-question">Qual é o seu nome completo?</h2>
+                <p class="tf-subtext">Como podemos te chamar durante nossa análise?</p>
+                <input type="text" id="lead-name" class="tf-input" placeholder="Digite seu nome..." autocomplete="name" required autofocus>
+                <span id="err-name" class="error-msg">Por favor, preencha seu nome.</span>
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="validateAndNext(1)">
+                        <span>Continuar</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: WHATSAPP & EMAIL -->
+            <section class="tf-step" data-step="2">
+                <span class="step-count">Passo 2 de 6 &bull; Contato</span>
+                <h2 class="tf-question">Qual seu WhatsApp com DDD e seu melhor E-mail?</h2>
+                <p class="tf-subtext">Usaremos para entrar em contato caso seu perfil seja qualificado.</p>
+                <input type="tel" id="lead-phone" class="tf-input" placeholder="(88) 99999-9999" autocomplete="tel" required>
+                <input type="email" id="lead-email" class="tf-input" placeholder="seuemail@empresa.com" autocomplete="email" required>
+                <span id="err-contact" class="error-msg">Por favor, informe seu WhatsApp e e-mail válidos.</span>
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="validateAndNext(2)">
+                        <span>Continuar</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 3: INSTAGRAM -->
+            <section class="tf-step" data-step="3">
+                <span class="step-count">Passo 3 de 6 &bull; Presença Digital</span>
+                <h2 class="tf-question">Qual é o @ do Instagram da sua empresa ou pessoal?</h2>
+                <p class="tf-subtext">Analisaremos seu perfil antes da reunião de diagnóstico.</p>
+                <input type="text" id="lead-insta" class="tf-input" placeholder="@seuinstagram">
+                <span id="err-insta" class="error-msg">Por favor, informe seu perfil do Instagram.</span>
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="validateAndNext(3)">
+                        <span>Continuar</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 4: REVENUE -->
+            <section class="tf-step" data-step="4">
+                <span class="step-count">Passo 4 de 6 &bull; Faturamento</span>
+                <h2 class="tf-question">Qual o faturamento médio mensal da sua empresa?</h2>
+                <p class="tf-subtext">Isso nos ajuda a calibrar a estratégia ideal para a sua escala.</p>
+                
+                <div class="tf-options">
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="Comecei agora / Ainda não faturando" onchange="autoAdvance(4)">
+                        <span>Comecei agora, ainda não estou faturando.</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="R$ 5.000 a R$ 15.000" onchange="autoAdvance(4)">
+                        <span>R$ 5.000 a R$ 15.000 / mês</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="R$ 15.000 a R$ 30.000" onchange="autoAdvance(4)">
+                        <span>R$ 15.000 a R$ 30.000 / mês</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="R$ 30.000 a R$ 50.000" onchange="autoAdvance(4)">
+                        <span>R$ 30.000 a R$ 50.000 / mês</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="R$ 50.000 a R$ 100.000" onchange="autoAdvance(4)">
+                        <span>R$ 50.000 a R$ 100.000 / mês</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="revenue" value="Acima de R$ 100.000" onchange="autoAdvance(4)">
+                        <span>Acima de R$ 100.000 / mês</span>
+                    </label>
+                </div>
+                <span id="err-rev" class="error-msg">Por favor, selecione uma opção de faturamento.</span>
+
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="validateAndNext(4)">
+                        <span>Continuar</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 5: ADS BUDGET -->
+            <section class="tf-step" data-step="5">
+                <span class="step-count">Passo 5 de 6 &bull; Investimento</span>
+                <h2 class="tf-question">Você tem minimamente R$ 35/dia para investir em anúncios?</h2>
+                <p class="tf-subtext">Valor pago diretamente às plataformas (Meta/Google Ads), sem contar o serviço de gestão.</p>
+                
+                <div class="tf-options">
+                    <label class="tf-option">
+                        <input type="radio" name="ads_budget" value="Sim, tenho orçamento" onchange="autoAdvance(5)">
+                        <span>Sim, tenho orçamento disponível para anúncios.</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="ads_budget" value="Não tenho orçamento no momento" onchange="autoAdvance(5)">
+                        <span>Não tenho orçamento no momento.</span>
+                    </label>
+                </div>
+                <span id="err-budget" class="error-msg">Por favor, selecione uma opção.</span>
+
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="validateAndNext(5)">
+                        <span>Continuar</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 6: TIMEFRAME & SUBMIT -->
+            <section class="tf-step" data-step="6">
+                <span class="step-count">Passo 6 de 6 &bull; Decisão</span>
+                <h2 class="tf-question">Quando você gostaria de começar a aumentar suas vendas?</h2>
+                <p class="tf-subtext">Selecione sua prioridade de início para alinharmos agenda.</p>
+                
+                <div class="tf-options">
+                    <label class="tf-option">
+                        <input type="radio" name="urgency" value="Imediatamente / Esta semana" onchange="finishDiagnostic()">
+                        <span>Imediatamente / Esta semana</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="urgency" value="Nas próximas 2 semanas" onchange="finishDiagnostic()">
+                        <span>Nas próximas 2 semanas</span>
+                    </label>
+                    <label class="tf-option">
+                        <input type="radio" name="urgency" value="Apenas pesquisando" onchange="finishDiagnostic()">
+                        <span>Apenas pesquisando opções</span>
+                    </label>
+                </div>
+                <span id="err-urgency" class="error-msg">Por favor, selecione uma opção.</span>
+
+                <div class="tf-nav">
+                    <button type="button" class="btn-back" onclick="prevStep()"><i class="ri-arrow-left-line"></i></button>
+                    <button type="button" class="btn-next" onclick="finishDiagnostic()">
+                        <span>Finalizar Diagnóstico</span>
+                        <i class="ri-check-line"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- FINAL STEP: SUCCESS / QUALIFIED -->
+            <section class="tf-step" data-step="7">
+                <div class="success-icon">
+                    <i class="ri-check-line"></i>
+                </div>
+                <div class="tf-badge">
+                    <i class="ri-shield-check-line"></i> Respostas Recebidas
+                </div>
+                <h2 class="tf-question">Diagnóstico Aprovado!</h2>
+                <p class="tf-subtext">
+                    Suas respostas foram registradas com sucesso. Clique no botão abaixo para abrir a conversa com Ewerton Dantas no WhatsApp e agendar sua reunião estratégica.
+                </p>
+                <div class="tf-nav">
+                    <a id="whatsapp-final-btn" href="#" class="btn-next" target="_blank" style="text-decoration: none;">
+                        <span>Agendar Reunião no WhatsApp</span>
+                        <i class="ri-whatsapp-line"></i>
+                    </a>
+                </div>
+            </section>
+
+        </form>
+    </main>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6;
+
+        function updateProgress() {
+            const bar = document.getElementById('progress-bar');
+            const percent = (currentStep / totalSteps) * 100;
+            bar.style.width = Math.min(percent, 100) + '%';
+        }
+
+        function showStep(stepIdx) {
+            document.querySelectorAll('.tf-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            const targetStep = document.querySelector(`.tf-step[data-step="${stepIdx}"]`);
+            if (targetStep) {
+                targetStep.classList.add('active');
+                const input = targetStep.querySelector('input[type="text"], input[type="tel"], input[type="email"]');
+                if (input) {
+                    setTimeout(() => input.focus(), 100);
+                }
+            }
+            currentStep = stepIdx;
+            updateProgress();
+        }
+
+        function nextStep() {
+            if (currentStep < 7) {
+                showStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function autoAdvance(stepIdx) {
+            setTimeout(() => {
+                validateAndNext(stepIdx);
+            }, 250);
+        }
+
+        function validateAndNext(stepIdx) {
+            if (stepIdx === 1) {
+                const name = document.getElementById('lead-name').value.trim();
+                if (!name) {
+                    document.getElementById('err-name').style.display = 'block';
+                    return;
+                }
+                document.getElementById('err-name').style.display = 'none';
+            }
+
+            if (stepIdx === 2) {
+                const phone = document.getElementById('lead-phone').value.trim();
+                const email = document.getElementById('lead-email').value.trim();
+                if (!phone || !email || !email.includes('@')) {
+                    document.getElementById('err-contact').style.display = 'block';
+                    return;
+                }
+                document.getElementById('err-contact').style.display = 'none';
+            }
+
+            if (stepIdx === 3) {
+                const insta = document.getElementById('lead-insta').value.trim();
+                if (!insta) {
+                    document.getElementById('err-insta').style.display = 'block';
+                    return;
+                }
+                document.getElementById('err-insta').style.display = 'none';
+            }
+
+            if (stepIdx === 4) {
+                const rev = document.querySelector('input[name="revenue"]:checked');
+                if (!rev) {
+                    document.getElementById('err-rev').style.display = 'block';
+                    return;
+                }
+                document.getElementById('err-rev').style.display = 'none';
+            }
+
+            if (stepIdx === 5) {
+                const budget = document.querySelector('input[name="ads_budget"]:checked');
+                if (!budget) {
+                    document.getElementById('err-budget').style.display = 'block';
+                    return;
+                }
+                document.getElementById('err-budget').style.display = 'none';
+            }
+
+            nextStep();
+        }
+
+        function finishDiagnostic() {
+            const urgency = document.querySelector('input[name="urgency"]:checked');
+            if (!urgency) {
+                document.getElementById('err-urgency').style.display = 'block';
+                return;
+            }
+            document.getElementById('err-urgency').style.display = 'none';
+
+            // Gather lead data
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const email = document.getElementById('lead-email').value.trim();
+            const insta = document.getElementById('lead-insta').value.trim();
+            const revenue = document.querySelector('input[name="revenue"]:checked')?.value || 'Não informado';
+            const budget = document.querySelector('input[name="ads_budget"]:checked')?.value || 'Não informado';
+            const urgencyVal = urgency.value;
+
+            // Generate WhatsApp message
+            const message = `*NOVO DIAGNÓSTICO DE TRÁFEGO*\n\n` +
+                `👤 *Nome:* ${name}\n` +
+                `📱 *WhatsApp:* ${phone}\n` +
+                `✉️ *E-mail:* ${email}\n` +
+                `📸 *Instagram:* ${insta}\n` +
+                `💰 *Faturamento Médio:* ${revenue}\n` +
+                `📈 *Orçamento de Anúncios:* ${budget}\n` +
+                `🚀 *Início Desejado:* ${urgencyVal}\n\n` +
+                `_Gostaria de agendar minha reunião de diagnóstico gratuito._`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/5588920011219?text=${encodedMsg}`;
+
+            document.getElementById('whatsapp-final-btn').setAttribute('href', waUrl);
+
+            showStep(7);
+        }
+
+        // Keyboard navigation (Enter key)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentStep === 0) nextStep();
+                else if (currentStep >= 1 && currentStep <= 5) validateAndNext(currentStep);
+                else if (currentStep === 6) finishDiagnostic();
+            }
+        });
+
+        // Phone mask
+        document.getElementById('lead-phone')?.addEventListener('input', function(e) {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 11) val = val.slice(0, 11);
+            if (val.length > 6) {
+                e.target.value = `(${val.slice(0, 2)}) ${val.slice(2, 7)}-${val.slice(7)}`;
+            } else if (val.length > 2) {
+                e.target.value = `(${val.slice(0, 2)}) ${val.slice(2)}`;
+            } else if (val.length > 0) {
+                e.target.value = `(${val}`;
+            }
+        });
+
+        // Radio visual selector
+        document.querySelectorAll('.tf-option input').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const groupName = this.getAttribute('name');
+                document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+                    r.closest('.tf-option').classList.remove('selected');
+                });
+                if (this.checked) {
+                    this.closest('.tf-option').classList.add('selected');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
